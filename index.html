@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareMedia — Custom Blog Grid &amp; Footer (Google Sites Embed Demo)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2447;
+      --navy-mid: #143666;
+      --navy-dark: #07172E;
+      --orange: #D9531E;
+      --orange-light: #FFF1EB;
+      --orange-hover: #B84214;
+      --bg-page: #F5F7FA;
+      --surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 4px 14px rgba(11, 36, 71, 0.05);
+      --shadow-lg: 0 18px 38px rgba(11, 36, 71, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Top Preview Status Strip */
+    .embed-strip {
+      background: linear-gradient(90deg, var(--navy-dark), var(--navy-mid));
+      color: #E2E8F0;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .embed-strip strong {
+      color: #FF9466;
+      font-weight: 700;
+    }
+
+    /* Header matching CareMedia.in */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(11, 36, 71, 0.03);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy) 45%, var(--orange) 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+    }
+    .brand-name {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+    }
+    .brand-name span {
+      color: var(--orange);
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--orange);
+    }
+    .nav-cta {
+      background: var(--orange);
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(217, 83, 30, 0.28);
+      transition: all 0.2s ease;
+    }
+    .nav-cta:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .blog-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff;
+      padding: 54px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .blog-hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(217, 83, 30, 0.16);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFB08E;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .blog-hero h1 {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .blog-hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: #CBD5E1;
+      font-size: 15.5px;
+    }
+
+    /* Main Blog Container */
+    .container {
+      max-width: 1200px;
+      margin: -30px auto 80px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Filter & Search Control Bar */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .search-wrap {
+      position: relative;
+      min-width: 250px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      outline: none;
+      background: #F8FAFC;
+      transition: border-color 0.2s;
+    }
+    .search-wrap input:focus {
+      border-color: var(--orange);
+      background: #fff;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Featured Spotlight Post */
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 38px;
+      transition: box-shadow 0.3s ease;
+    }
+    .featured-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .featured-img {
+      position: relative;
+      min-height: 310px;
+    }
+    .featured-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .featured-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 6px 13px;
+      border-radius: 6px;
+    }
+    .featured-content {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .featured-content h2 {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.32;
+      margin-bottom: 14px;
+    }
+    .featured-content p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 22px;
+    }
+    .btn-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-light);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      width: fit-content;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-read:hover {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    /* 3-Column Responsive Blog Grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-media {
+      position: relative;
+      height: 205px;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .card-media img {
+      transform: scale(1.06);
+    }
+    .pill-cat {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(11, 36, 71, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .card-footer {
+      border-top: 1px solid #F1F5F9;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .author-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .link-more {
+      background: none;
+      border: none;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .link-more:hover {
+      color: var(--navy);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ================= CUSTOM AGENCY FOOTER ================= */
+    .footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      padding-top: 68px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 52px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+      gap: 40px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .footer-brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .footer-brand-title span {
+      color: var(--orange);
+    }
+    .footer-about p {
+      font-size: 14px;
+      color: #94A3B8;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+    .contact-list {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .socials a:hover {
+      background: var(--orange);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      position: relative;
+    }
+    .footer-col h4::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 34px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 11px;
+    }
+    .footer-col ul li a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .footer-col ul li a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+    .sub-form {
+      display: flex;
+      margin-top: 14px;
+    }
+    .sub-form input {
+      flex: 1;
+      padding: 11px 13px;
+      border: none;
+      border-radius: 7px 0 0 7px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .sub-form button {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 0 7px 7px 0;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .sub-form button:hover {
+      background: var(--orange-hover);
+    }
+    .sub-note {
+      font-size: 12px;
+      color: #4ADE80;
+      margin-top: 8px;
+      display: none;
+    }
+    .footer-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 6%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #94A3B8;
+    }
+    .top-btn {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .top-btn:hover {
+      background: var(--orange);
+    }
+
+    /* Article Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 23, 46, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #fff;
+      max-width: 640px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #F1F5F9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .modal-cat {
+      display: inline-block;
+      background: var(--orange-light);
+      color: var(--orange);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .modal-box h3 {
+      font-size: 23px;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .modal-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .modal-text {
+      font-size: 14.5px;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 960px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-menu a:not(.nav-cta) {
+        display: none;
+      }
+      .blog-hero h1 {
+        font-size: 28px;
+      }
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-content {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="embed-strip">
+    <strong>GOOGLE SITES CUSTOM EMBED PREVIEW</strong> — Responsive Blog Grid &amp; Custom Footer Designed for CareMedia
+  </div>
+
+  <!-- Top Header -->
+  <header class="navbar">
+    <a href="#top" class="brand">
+      <div class="brand-mark">CM</div>
+      <div class="brand-name">Care<span>Media</span></div>
+    </a>
+    <nav class="nav-menu">
+      <a href="#top">ABOUT US</a>
+      <a href="#footer">SERVICES</a>
+      <a href="#blog-section" class="active">BLOG</a>
+      <a href="#footer" class="nav-cta">CONTACT US</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="blog-hero">
+    <div class="hero-badge">CareMedia Knowledge Hub</div>
+    <h1>Strategic PR &amp; Digital Marketing Insights</h1>
+    <p>Actionable frameworks, brand communications guides, and growth strategies curated by the CareMedia editorial team.</p>
+  </section>
+
+  <!-- Blog Grid Embed Section -->
+  <main class="container" id="blog-section">
+    <!-- Filter & Search Controls -->
+    <div class="controls-bar">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setCategory('all', this)">All Posts (6)</button>
+        <button class="tab-btn" onclick="setCategory('pr', this)">Digital PR</button>
+        <button class="tab-btn" onclick="setCategory('seo', this)">SEO &amp; Ads</button>
+        <button class="tab-btn" onclick="setCategory('brand', this)">Brand Strategy</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search articles..." onkeyup="applyFilters()" />
+      </div>
+    </div>
+
+    <!-- Featured Highlight Article -->
+    <article class="featured-card">
+      <div class="featured-img">
+        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1000&q=80" alt="Featured PR Strategy">
+        <span class="featured-tag">Featured Insight</span>
+      </div>
+      <div class="featured-content">
+        <div class="meta-line">
+          <span>Digital PR &amp; Media</span>
+          <span>•</span>
+          <span>Dec 08, 2026</span>
+          <span>•</span>
+          <span>5 Min Read</span>
+        </div>
+        <h2>How Strategic PR &amp; Digital Marketing Build Unshakeable Brand Trust in 2026</h2>
+        <p>Discover how combining credible media placements, consistent brand storytelling, and data-backed search campaigns turns growing businesses into category leaders.</p>
+        <button class="btn-read" onclick="openArticle('Digital PR & Media', 'How Strategic PR & Digital Marketing Build Unshakeable Brand Trust in 2026', 'Dec 08, 2026 • CareMedia Editorial', 'Modern customers research every brand before making a decision. When your business appears across trusted publications alongside strong organic search visibility, conversion rates rise naturally. At CareMedia, we integrate press release distribution, targeted PR outreach, and performance marketing into one cohesive growth engine.')">
+          Read Full Story →
+        </button>
+      </div>
+    </article>
+
+    <!-- 3-Column Blog Grid -->
+    <section class="blog-grid" id="blogGrid">
+      <!-- Card 1 -->
+      <article class="card" data-cat="pr">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Press Release">
+          <span class="pill-cat">Digital PR</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Dec 04, 2026</span><span>• 4 Min Read</span></div>
+          <h3 class="card-title">Press Release Distribution: Maximizing Media Pickup</h3>
+          <p class="card-desc">Key angles, journalist-ready formatting, and distribution timing that get your brand stories published faster.</p>
+          <div class="card-footer">
+            <span class="author-tag">By CareMedia PR</span>
+            <button class="link-more" onclick="openArticle('Digital PR', 'Press Release Distribution: Maximizing Media Pickup', 'Dec 04, 2026 • 4 Min Read', 'A high-performing press release answers why your announcement matters right now. Focus on clear data points, executive quotes, and industry relevance rather than promotional jargon to earn authentic media coverage.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-cat="seo">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="SEO Growth">
+          <span class="pill-cat">SEO &amp; Ads</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Nov 29, 2026</span><span>• 5 Min Read</span></div>
+          <h3 class="card-title">Balancing Organic SEO with High-Intent Google Ads</h3>
+          <p class="card-desc">How to capture immediate leads with paid search while building long-term compounding organic traffic.</p>
+          <div class="card-footer">
+            <span class="author-tag">By Growth Team</span>
+            <button class="link-more" onclick="openArticle('SEO & Ads', 'Balancing Organic SEO with High-Intent Google Ads', 'Nov 29, 2026 • 5 Min Read', 'Relying solely on paid ads increases acquisition costs over time, while SEO alone takes months to ramp up. Pairing high-converting Google Ads with authoritative content pages delivers both instant pipeline and lasting search rankings.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-cat="brand">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Brand Communications">
+          <span class="pill-cat">Brand Strategy</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Nov 21, 2026</span><span>• 3 Min Read</span></div>
+          <h3 class="card-title">Brand Positioning Frameworks for Competitive Markets</h3>
+          <p class="card-desc">Define a sharp brand voice and value proposition that separates your business from look-alike competitors.</p>
+          <div class="card-footer">
+            <span class="author-tag">By Brand Desk</span>
+            <button class="link-more" onclick="openArticle('Brand Strategy', 'Brand Positioning Frameworks for Competitive Markets', 'Nov 21, 2026 • 3 Min Read', 'Strong brand positioning clarifies who you serve, what problem you solve better than anyone else, and why customers should trust you. Consistency across your website, PR, and social channels multiplies recall.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" data-cat="pr">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80" alt="Press Conference">
+          <span class="pill-cat">Digital PR</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Nov 14, 2026</span><span>• 6 Min Read</span></div>
+          <h3 class="card-title">Complete Blueprint for Corporate Press Conferences</h3>
+          <p class="card-desc">Everything from media kit preparation to post-event follow-ups for seamless, high-coverage press events.</p>
+          <div class="card-footer">
+            <span class="author-tag">By CareMedia PR</span>
+            <button class="link-more" onclick="openArticle('Digital PR', 'Complete Blueprint for Corporate Press Conferences', 'Nov 14, 2026 • 6 Min Read', 'Successful press conferences rely on crisp agendas, well-briefed spokespersons, and ready-to-publish digital press kits so journalists can file accurate stories immediately.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card" data-cat="brand">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Social Media">
+          <span class="pill-cat">Brand Strategy</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Nov 06, 2026</span><span>• 4 Min Read</span></div>
+          <h3 class="card-title">Social Media Authority &amp; Reputation Management</h3>
+          <p class="card-desc">Turn executive profiles and brand pages into credible channels that attract partnerships and clients.</p>
+          <div class="card-footer">
+            <span class="author-tag">By Social Team</span>
+            <button class="link-more" onclick="openArticle('Brand Strategy', 'Social Media Authority & Reputation Management', 'Nov 06, 2026 • 4 Min Read', 'Thought leadership posts, case study highlights, and timely community engagement transform social channels from passive feeds into high-trust business assets.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="card" data-cat="seo">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Marketing Analytics">
+          <span class="pill-cat">SEO &amp; Ads</span>
+        </div>
+        <div class="card-body">
+          <div class="meta-line"><span>Oct 28, 2026</span><span>• 5 Min Read</span></div>
+          <h3 class="card-title">Marketing Analytics: 5 KPIs That Truly Drive Revenue</h3>
+          <p class="card-desc">Move beyond vanity impressions and track conversion velocity, customer acquisition cost, and brand search lift.</p>
+          <div class="card-footer">
+            <span class="author-tag">By Growth Team</span>
+            <button class="link-more" onclick="openArticle('SEO & Ads', 'Marketing Analytics: 5 KPIs That Truly Drive Revenue', 'Oct 28, 2026 • 5 Min Read', 'Tracking qualified lead rate, cost per acquisition, organic branded search growth, and campaign attribution ensures every marketing rupee is accountable.')">Read More →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      No articles matched your search. Try another keyword or reset the category filter!
+    </div>
+  </main>
+
+  <!-- Custom Footer Embed Section -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <div class="brand-mark">CM</div>
+          <div class="footer-brand-title">Care<span>Media</span></div>
+        </div>
+        <p>A results-driven Digital Marketing &amp; Brand Communications Agency dedicated to helping businesses strengthen market presence and achieve sustainable growth.</p>
+        <div class="contact-list">
+          <span>📍 India • Strategic PR &amp; Digital Growth</span>
+          <span>🕒 Mon – Sat: 9:30 AM – 6:30 PM</span>
+        </div>
+        <div class="socials">
+          <a href="#footer" aria-label="Facebook">FB</a>
+          <a href="#footer" aria-label="Instagram">IG</a>
+          <a href="#footer" aria-label="LinkedIn">IN</a>
+          <a href="#footer" aria-label="X">X</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#top">About CareMedia</a></li>
+          <li><a href="#blog-section">Latest Blog</a></li>
+          <li><a href="#footer">Case Studies</a></li>
+          <li><a href="#footer">Free Consultation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#footer">Digital Marketing</a></li>
+          <li><a href="#footer">Search Engine Optimization</a></li>
+          <li><a href="#footer">Public Relations (PR)</a></li>
+          <li><a href="#footer">Press Release Distribution</a></li>
+          <li><a href="#footer">Google Ads Management</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>PR &amp; Growth Brief</h4>
+        <p style="font-size: 13.5px; color: #94A3B8; line-height: 1.6;">Join business leaders receiving monthly PR &amp; digital marketing insights.</p>
+        <form class="sub-form" onsubmit="handleSubscribe(event)">
+          <input type="email" id="subEmail" placeholder="Your work email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="sub-note" id="subNote">✓ Subscribed! Thank you for joining CareMedia Brief.</div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>© 2026 CareMedia Digital Marketing &amp; PR Agency. All Rights Reserved.</span>
+      <a href="#top" class="top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Article Preview Modal -->
+  <div class="modal-backdrop" id="articleModal" onclick="if(event.target === this) closeArticle()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeArticle()">×</button>
+      <span class="modal-cat" id="mCat">Category</span>
+      <h3 id="mTitle">Article Title</h3>
+      <div class="modal-meta" id="mMeta">Date • Read Time</div>
+      <p class="modal-text" id="mBody">Article content...</p>
+    </div>
+  </div>
+
+  <script>
+    let activeCategory = 'all';
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('#blogGrid .card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const matchesCat = activeCategory === 'all' || card.dataset.cat === activeCategory;
+        const text = card.innerText.toLowerCase();
+        const matchesSearch = text.includes(query);
+
+        if (matchesCat && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function openArticle(cat, title, meta, body) {
+      document.getElementById('mCat').innerText = cat;
+      document.getElementById('mTitle').innerText = title;
+      document.getElementById('mMeta').innerText = meta;
+      document.getElementById('mBody').innerText = body;
+      document.getElementById('articleModal').style.display = 'flex';
+    }
+
+    function closeArticle() {
+      document.getElementById('articleModal').style.display = 'none';
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('subNote').style.display = 'block';
+      document.getElementById('subEmail').value = '';
+    }
+  </script>
+</body>
+</html>
